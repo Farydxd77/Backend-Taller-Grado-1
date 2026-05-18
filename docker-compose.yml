@@ -1,0 +1,26 @@
+version: '3'
+services:
+  db:
+    container_name: laboratorio_carol
+    image: postgres:16
+    ports:
+      - "5234:5432"
+    volumes:
+      - laboratorio-db-data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=laboratorioclinico
+      - POSTGRES_USER=faryd
+      - POSTGRES_PASSWORD=faryd
+    command: postgres -c listen_addresses='*'
+  pgAdmin:
+    depends_on:
+      - db
+    image: dpage/pgadmin4:6.17
+    ports:
+      - "8081:80"
+    environment:
+      - PGADMIN_DEFAULT_PASSWORD=faryd
+      - PGADMIN_DEFAULT_EMAIL=faryd@gmail.com
+volumes:
+  laboratorio-db-data:
+    external: false
